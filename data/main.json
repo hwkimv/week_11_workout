@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "pageId": "main",
+    "title": "네컷모아 (Nemo)",
+    "subtitle": "흩어진 우리의 추억을 한곳에 모으자",
+    "updatedAt": "2025-11-16",
+    "tags": ["overview", "nemo", "capstone"]
+  },
+  "payload": {
+    "summary": "네컷모아는 포토부스에서 찍은 네컷 사진을 QR 코드로 자동 수집하고, 날짜·브랜드·친구 기준으로 정리해주는 모바일 서비스입니다.",
+    "teamName": "NEMO",
+    "period": "2025년 2학기 캡스톤디자인",
+    "targetUsers": "포토부스를 자주 이용하는 대학생 / MZ 세대",
+    "highlights": [
+      "QR 코드 자동 업로드",
+      "브랜드·날짜·친구별 자동 분류",
+      "캘린더 기반 회고 타임라인",
+      "친구와 공유 앨범"
+    ],
+    "links": [
+      { "id": "subject", "path": "/subject", "label": "작품 주제" },
+      { "id": "rationale", "path": "/rationale", "label": "실용적 근거" },
+      { "id": "features", "path": "/features", "label": "핵심 기능" },
+      { "id": "environment", "path": "/environment", "label": "구현 환경" },
+      { "id": "team", "path": "/team", "label": "팀 구성" }
+    ]
+  }
+}

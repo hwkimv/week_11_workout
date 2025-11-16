@@ -1,0 +1,49 @@
+{# 핵심 기능 페이지 – payload.features[] 사용 #}
+{% extends "base.html" %}
+{% block content %}
+<section class="section-grid">
+    <article class="card wide">
+        <h2 class="section-title">{{ data.meta.title }}</h2>
+        <p class="section-subtitle">{{ data.meta.subtitle }}</p>
+
+        <div class="feature-grid">
+
+            {% for feature in data.payload.features %}
+            <div class="feature-card">
+                <h3 class="feature-title">{{ feature.name }}</h3>
+                <p class="body-text small">
+                    {{ feature.description }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <!-- 우측: 사용자 플로우 다이어그램 -->
+    <aside class="card">
+        <h3 class="section-title">사용자 플로우</h3>
+        <ol class="flow-list vertical">
+            <li>
+                <span class="flow-step">1</span>
+                포토부스 촬영 후 QR 코드 수령
+            </li>
+            <li>
+                <span class="flow-step">2</span>
+                네컷모아 앱에서 QR 스캔
+            </li>
+            <li>
+                <span class="flow-step">3</span>
+                백엔드 서버로 사진 업로드 및 메타데이터 분석
+            </li>
+            <li>
+                <span class="flow-step">4</span>
+                타임라인·앨범·지도에서 자동 분류된 사진 확인
+            </li>
+            <li>
+                <span class="flow-step">5</span>
+                친구와 공유 앨범 생성 및 회고
+            </li>
+        </ol>
+    </aside>
+</section>
+{% endblock %}

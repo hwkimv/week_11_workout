@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "pageId": "team",
+    "title": "팀 구성 및 역할",
+    "subtitle": "NEMO 팀원 소개",
+    "updatedAt": "2025-11-16",
+    "tags": ["team"]
+  },
+  "payload": {
+    "teamName": "NEMO",
+    "members": [
+      {
+        "id": "hw-kim",
+        "name": "김한욱",
+        "role": "PM, 백엔드 / 팀장",
+        "tasks": "백엔드 API 설계, 인프라 구성(AWS, Docker, ECS), 프로젝트 전반 문서화",
+        "github": "https://github.com/KDUcapstone/nemo-app"
+      },
+      {
+        "id": "db-lim",
+        "name": "임다빈",
+        "role": "프론트엔드",
+        "tasks": "Flutter UI/UX, 타임라인·앨범 화면 구현, 디자인 가이드 정리"
+      },
+      {
+        "id": "hi-moon",
+        "name": "문한일",
+        "role": "백엔드",
+        "tasks": "도메인 모델링, 인증/앨범/사진 도메인 구현, 성능 최적화"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "pageId": "environment",
+    "title": "구현 환경",
+    "subtitle": "기술 스택 및 배포 환경",
+    "updatedAt": "2025-11-16",
+    "tags": ["environment", "stack"]
+  },
+  "payload": {
+    "stack": [
+      {
+        "area": "frontend",
+        "title": "Front-End",
+        "items": ["Flutter (Dart)", "Android / iOS 앱"]
+      },
+      {
+        "area": "backend",
+        "title": "Back-End",
+        "items": ["Spring Boot (Java 21, JPA)", "REST API 서버"]
+      },
+      {
+        "area": "runtime",
+        "title": "Runtime",
+        "items": ["Docker 컨테이너", "Docker Compose"]
+      },
+      {
+        "area": "deploy",
+        "title": "Deploy",
+        "items": ["AWS ECS", "AWS ECR", "Cloud Type(MariaDB)", "AWS S3(이미지)"]
+      }
+    ],
+    "tools": [
+      "GitHub / GitHub Actions",
+      "IntelliJ IDEA / VS Code / Android Studio",
+      "Postman / Swagger UI"
+    ]
+  }
+}

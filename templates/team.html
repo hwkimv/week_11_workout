@@ -1,0 +1,40 @@
+{# 팀 구성 페이지 – payload.teamName / payload.members[] 사용 #}
+{% extends "base.html" %}
+{% block content %}
+<section class="section-grid">
+    <article class="card wide">
+        <h2 class="section-title">{{ data.meta.title }}</h2>
+        <p class="section-subtitle">{{ data.payload.teamName }}</p>
+
+        <div class="member-grid">
+            {% for member in data.payload.members %}
+            <div class="member-card">
+                {# 이름 첫 글자를 아바타로 표시 #}
+                <div class="avatar-circle">{{ member.name[0] }}</div>
+
+                <h3 class="member-name">{{ member.name }}</h3>
+                <p class="member-role">{{ member.role }}</p>
+                <p class="body-text small">{{ member.tasks }}</p>
+
+                {% if member.github %}
+                <p class="body-text small">
+                    <strong>GitHub:</strong> {{ member.github }}
+                </p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <!-- 우측: 협업 방식 요약 -->
+    <aside class="card">
+        <h3 class="section-title">협업 방식</h3>
+        <ul class="bullet-list small">
+            <li>GitHub Flow 기반 브랜치 전략 (feature → dev → main)</li>
+            <li>이슈 / PR 템플릿을 활용해 작업 단위 명확히 관리</li>
+            <li>주간 스탠드업 미팅으로 진행 상황 및 리스크 공유</li>
+            <li>API 명세(Swagger)를 기준으로 프론트·백엔드 병렬 개발</li>
+        </ul>
+    </aside>
+</section>
+{% endblock %}

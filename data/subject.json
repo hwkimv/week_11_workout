@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "pageId": "subject",
+    "title": "작품 주제",
+    "subtitle": "네컷모아 (Nemo)",
+    "updatedAt": "2025-11-16",
+    "tags": ["subject"]
+  },
+  "payload": {
+    "projectTitle": "네컷모아 (Nemo)",
+    "goal": "포토부스 네컷 사진을 자동으로 모으고 정리해주는 통합 관리 플랫폼 구축",
+    "oneLineSummary": "QR 한 번으로 포토부스 사진을 자동 수집·정리·회고·공유까지 한 번에.",
+    "keywords": [
+      "네컷 사진",
+      "QR 인식",
+      "자동 분류",
+      "회고 경험",
+      "공동 앨범"
+    ]
+  }
+}

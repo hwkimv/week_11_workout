@@ -1,0 +1,43 @@
+{# 구현 환경 페이지 – payload.stack[], payload.tools[] 사용 #}
+{% extends "base.html" %}
+{% block content %}
+<section class="section-grid">
+    <article class="card wide">
+        <h2 class="section-title">{{ data.meta.title }}</h2>
+        <p class="section-subtitle">{{ data.meta.subtitle }}</p>
+
+        <div class="env-grid">
+            {% for s in data.payload.stack %}
+            <div class="env-item">
+                <h3 class="env-title">{{ s.title }}</h3>
+                <ul class="bullet-list small">
+                    {# items도 dict 메서드랑 겹치므로 []로 접근해야 함 #}
+                    {% for item in s['items'] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h3 class="section-subtitle">개발 도구 / 인프라</h3>
+        <ul class="tag-list">
+            {% for tool in data.payload.tools %}
+            <li class="tag-item">{{ tool }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <!-- 우측: Docker & ECS 간단 다이어그램 -->
+    <aside class="card">
+        <h3 class="section-title">배포 구조 개요</h3>
+        <div class="diagram">
+            <div class="diagram-box">개발 PC<br>Flask 소개 웹</div>
+            <div class="diagram-arrow">Docker build</div>
+            <div class="diagram-box">AWS ECR<br>이미지 저장소</div>
+            <div class="diagram-arrow">이미지 Pull</div>
+            <div class="diagram-box">AWS ECS<br>서비스 실행</div>
+        </div>
+    </aside>
+</section>
+{% endblock %}

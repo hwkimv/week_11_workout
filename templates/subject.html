@@ -1,0 +1,27 @@
+{# 작품 주제 페이지 – payload.projectTitle / goal / oneLineSummary / keywords 사용 #}
+{% extends "base.html" %}
+{% block content %}
+<section class="section-grid">
+    <article class="card wide">
+        <h2 class="section-title">{{ data.meta.title }}</h2>
+        <h3 class="highlight-title">{{ data.payload.projectTitle }}</h3>
+
+        <p class="body-text"><strong>목표</strong></p>
+        <p class="body-text">{{ data.payload.goal }}</p>
+
+        <div class="quote-box">
+            <p class="quote-label">한 줄 요약</p>
+            <p class="quote-text">“{{ data.payload.oneLineSummary }}”</p>
+        </div>
+    </article>
+
+    <aside class="card">
+        <h3 class="section-title">키워드</h3>
+        <div class="pill-column">
+            {% for keyword in data.payload.keywords %}
+            <span class="pill">{{ keyword }}</span>
+            {% endfor %}
+        </div>
+    </aside>
+</section>
+{% endblock %}

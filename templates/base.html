@@ -1,0 +1,78 @@
+{# 모든 페이지가 공통으로 상속하는 레이아웃 템플릿 #}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ data.meta.title or "네컷모아 캡스톤 프로젝트" }}</title>
+
+    {# 폰트 & CSS #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-wrapper">
+
+    {# 상단 히어로 영역 #}
+    <header class="hero">
+        <div class="hero-gradient"></div>
+
+        <div class="hero-inner">
+            <div class="hero-text">
+                <p class="hero-eyebrow">캡스톤디자인 프로젝트</p>
+
+                {# 프로젝트 이름은 모든 JSON에서 동일하게 유지 #}
+                <h1 class="hero-title">네컷모아 (Nemo)</h1>
+
+                {# 현재 페이지 meta.subtitle 이 있으면 보여주고, 없으면 공통 문구 사용 #}
+                <p class="hero-subtitle">
+                    {{ data.meta.subtitle or "흩어진 우리의 추억을 한곳에 모으자" }}
+                </p>
+
+                <p class="hero-description">
+                    포토부스에서 찍은 네컷 사진을 QR 코드 한 번으로 자동 수집하고,<br>
+                    날짜·브랜드·친구 기준으로 정리해주는 MZ 세대를 위한 사진 관리 서비스입니다.
+                </p>
+            </div>
+
+            {# 우측 폰 목업 – 단순 장식용 #}
+            <div class="hero-mockups">
+                <div class="phone-mockup primary">
+                    <div class="phone-screen">
+                        <div class="phone-logo">NEMO</div>
+                        <div class="phone-tagline">오늘의 네컷, 한 번에</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# 상단 네비게이션 – 현재 path 기준으로 active 표시 #}
+        <nav class="nav">
+            <a href="{{ url_for('main_page') }}"
+               class="nav-item {% if request.path in ['/', '/main'] %}active{% endif %}">개요</a>
+            <a href="{{ url_for('subject_page') }}"
+               class="nav-item {% if request.path == '/subject' %}active{% endif %}">작품 주제</a>
+            <a href="{{ url_for('rationale_page') }}"
+               class="nav-item {% if request.path == '/rationale' %}active{% endif %}">실용적 근거</a>
+            <a href="{{ url_for('features_page') }}"
+               class="nav-item {% if request.path == '/features' %}active{% endif %}">핵심 기능</a>
+            <a href="{{ url_for('environment_page') }}"
+               class="nav-item {% if request.path == '/environment' %}active{% endif %}">구현 환경</a>
+            <a href="{{ url_for('team_page') }}"
+               class="nav-item {% if request.path == '/team' %}active{% endif %}">팀 구성</a>
+        </nav>
+    </header>
+
+    {# 본문 영역 – 각 페이지에서 block content만 채워 넣음 #}
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 NEMO · 네컷모아 캡스톤 프로젝트</p>
+    </footer>
+</div>
+</body>
+</html>

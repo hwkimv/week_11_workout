@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "pageId": "features",
+    "title": "핵심 기능",
+    "subtitle": "네컷모아가 제공하는 주요 기능 4가지",
+    "updatedAt": "2025-11-16",
+    "tags": ["features"]
+  },
+  "payload": {
+    "features": [
+      {
+        "id": "qr-upload",
+        "name": "QR 자동 업로드",
+        "description": "포토부스에서 제공하는 QR 코드를 스캔하면 사진이 자동으로 클라우드에 업로드됩니다."
+      },
+      {
+        "id": "auto-classify",
+        "name": "브랜드·날짜·친구별 정리",
+        "description": "플랫폼, 촬영 날짜, 함께 찍은 친구 정보를 기반으로 사진을 자동 분류합니다."
+      },
+      {
+        "id": "calendar-timeline",
+        "name": "캘린더 타임라인",
+        "description": "캘린더 화면에서 '오늘의 추억', '작년 오늘'과 같은 회고형 타임라인을 제공합니다."
+      },
+      {
+        "id": "shared-album",
+        "name": "공유 앨범",
+        "description": "친구와 공동 앨범을 만들어 같은 날 찍은 네컷 사진을 함께 모으고 관리할 수 있습니다."
+      }
+    ]
+  }
+}

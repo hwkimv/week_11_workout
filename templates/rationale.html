@@ -1,0 +1,47 @@
+{# 실용적 근거 페이지 – problem / evidences[] / values[] / sampleStats 사용 #}
+{% extends "base.html" %}
+{% block content %}
+<section class="section-grid">
+    <article class="card wide">
+        <h2 class="section-title">{{ data.meta.title }}</h2>
+        <p class="section-subtitle">{{ data.meta.subtitle }}</p>
+
+        <h3 class="section-subtitle">문제 인식</h3>
+        <p class="body-text">
+            {{ data.payload.problem }}
+        </p>
+
+        <h3 class="section-subtitle">근거 · 설문 / 사례</h3>
+        <ul class="bullet-list">
+            {# values는 dict 메서드 이름이랑 같아서 []로 접근해야 함 #}
+            {% for v in data.payload['values'] %}
+            <li><strong>{{ v.title }}</strong> – {{ v.description }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3 class="section-subtitle">기대 가치</h3>
+        <ul class="bullet-list">
+            {% for v in data.payload['values'] %}
+            <li><strong>{{ v.title }}</strong> – {{ v.description }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <!-- 우측: 통계 시각화 영역 -->
+    <aside class="card center-card">
+        <h3 class="section-title">사용자 인식 예시</h3>
+
+        <div class="circle-chart" style="--percent: {{ data.payload.sampleStats.value }}">
+            <div class="circle-inner">
+                <span class="circle-value">{{ data.payload.sampleStats.value }}%</span>
+                <span class="circle-caption">{{ data.payload.sampleStats.label }}</span>
+            </div>
+        </div>
+
+        <p class="body-text small">
+            위 수치는 설문 결과를 바탕으로 한 예시 값이며,
+            네컷 사진 정리 니즈가 높다는 점을 시각적으로 보여줍니다.
+        </p>
+    </aside>
+</section>
+{% endblock %}

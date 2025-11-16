@@ -1,0 +1,76 @@
+{# 메인(index) 페이지 – 프로젝트 개요 #}
+{% extends "base.html" %}
+{% block content %}
+<section class="section-grid">
+    <!-- 좌측: 프로젝트 요약 카드 -->
+    <article class="card wide">
+        <h2 class="section-title">프로젝트 개요</h2>
+        <p class="section-subtitle">{{ data.meta.title }}</p>
+
+        <p class="body-text">
+            {{ data.payload.summary }}
+        </p>
+
+        <div class="pill-row">
+            {# 하이라이트 문구 리스트 #}
+            {% for h in data.payload.highlights %}
+            <span class="pill">{{ h }}</span>
+            {% endfor %}
+        </div>
+
+        <dl class="meta-list">
+            <div class="meta-item">
+                <dt>팀명</dt>
+                <dd>{{ data.payload.teamName }}</dd>
+            </div>
+            <div class="meta-item">
+                <dt>프로젝트 기간</dt>
+                <dd>{{ data.payload.period }}</dd>
+            </div>
+            <div class="meta-item">
+                <dt>타깃 사용자</dt>
+                <dd>{{ data.payload.targetUsers }}</dd>
+            </div>
+            <div class="meta-item">
+                <dt>마지막 수정일</dt>
+                <dd>{{ data.meta.updatedAt }}</dd>
+            </div>
+        </dl>
+    </article>
+
+    <!-- 우측: 섹션 바로가기 카드 -->
+    <aside class="card">
+        <h3 class="section-title">페이지 구성</h3>
+        <ul class="link-list">
+            {% for link in data.payload.links %}
+            <li class="link-item">
+                <a href="{{ link.path }}">
+                    <span class="link-label">{{ link.label }}</span>
+                    <span class="link-arrow">→</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </aside>
+</section>
+
+<!-- 하단: 간단한 문제/솔루션 요약 -->
+<section class="section-grid">
+    <article class="card">
+        <h3 class="section-title">문제 인식</h3>
+        <p class="body-text">
+            포토부스 네컷 사진이 갤러리, 각 브랜드 앱, SNS 등에 흩어져 있어
+            <strong>한 번에 모아서 회고하기 어렵다</strong>는 점에서 출발했습니다.
+        </p>
+    </article>
+    <article class="card">
+        <h3 class="section-title">솔루션 흐름</h3>
+        <ol class="flow-list">
+            <li><span class="flow-step">1</span> QR 코드 스캔</li>
+            <li><span class="flow-step">2</span> 사진 자동 업로드 및 분류</li>
+            <li><span class="flow-step">3</span> 캘린더·피드에서 회고</li>
+            <li><span class="flow-step">4</span> 친구와 공유 앨범 관리</li>
+        </ol>
+    </article>
+</section>
+{% endblock %}

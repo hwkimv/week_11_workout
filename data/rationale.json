@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "pageId": "rationale",
+    "title": "실용적 근거",
+    "subtitle": "문제 인식 · 근거 · 기대 가치",
+    "updatedAt": "2025-11-16",
+    "tags": ["rationale"]
+  },
+  "payload": {
+    "problem": "포토부스 사진은 폰 갤러리와 각 포토부스 앱에 흩어져 있어서, 나중에 다시 보거나 정리하기 어렵습니다.",
+    "evidences": [
+      {
+        "id": "survey",
+        "title": "사용자 설문",
+        "description": "친구 30명을 대상으로 한 설문에서 70% 이상이 네컷 사진을 따로 정리하지 않는다고 응답했습니다."
+      },
+      {
+        "id": "multi-platform",
+        "title": "플랫폼 분산",
+        "description": "인생네컷, 포토이즘 등 브랜드가 여러 개라 한 곳에서 모아보는 것이 불가능합니다."
+      }
+    ],
+    "values": [
+      {
+        "id": "management",
+        "title": "관리 편의성",
+        "description": "QR 스캔만으로 사진을 자동으로 모을 수 있어 관리 부담이 줄어듭니다."
+      },
+      {
+        "id": "emotional",
+        "title": "감성 회고 경험",
+        "description": "캘린더 타임라인을 통해 함께 찍은 네컷을 다시 돌아볼 수 있어 감정적인 만족도가 높아집니다."
+      }
+    ],
+    "sampleStats": {
+      "value": 80,
+      "label": "네컷 사진을 별도로 정리하지 않는 비율(예시)"
+    }
+  }
+}
